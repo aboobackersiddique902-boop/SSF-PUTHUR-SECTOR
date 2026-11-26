@@ -1,7 +1,11 @@
 import axios from 'axios';
 
+// In production on Render, both frontend and backend share the same domain,
+// so /api (relative URL) works. In local dev, use the full localhost URL.
+const baseURL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL,
   headers: {
     'Content-Type': 'application/json',
   },
