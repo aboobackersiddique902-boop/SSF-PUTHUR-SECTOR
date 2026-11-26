@@ -4,7 +4,7 @@
   "description": "SSF Puthoor Sector Portal — unified build script",
   "private": true,
   "scripts": {
-    "build": "npm install --prefix client && npm run build --prefix client",
+    "build": "npm install --prefix server && npm install --include=dev --prefix client && npm run build --prefix client",
     "start": "node server/server.js",
     "seed": "node server/seed.js"
   },
